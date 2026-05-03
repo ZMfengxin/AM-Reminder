@@ -1,0 +1,77 @@
+{
+  "name": "am-reminder",
+  "version": "1.0.0-beta",
+  "description": "AM提醒器 - 久坐提醒计时器",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir",
+    "pack": "electron-packager . AM提醒器 --platform=win32 --arch=x64 --out=dist --overwrite --asar",
+    "vite:dev": "vite",
+    "vite:build": "vite build",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap open android"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/cli": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capacitor/local-notifications": "^8.0.2",
+    "@capacitor/preferences": "^8.0.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2",
+    "rcedit": "^5.0.2",
+    "sharp": "^0.34.5",
+    "vite": "^8.0.10"
+  },
+  "build": {
+    "appId": "com.amreminder.app",
+    "productName": "AM提醒器",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AM提醒器",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "AM提醒器-便携版.exe"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.1"
+  }
+}

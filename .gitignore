@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+www/
+dist/
+
+# Android build outputs
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Scripts temp
+scripts/*.js
+!scripts/generate-icon.js
+
+# Portable app (desktop build output)
+AM提醒器/
+AM提醒器.zip
