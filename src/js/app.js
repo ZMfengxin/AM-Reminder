@@ -1,10 +1,6 @@
 /* 应用入口 */
 const App = {
   async init() {
-    Logger.load();
-    Logger.init();
-    Logger.info('App init');
-
     // 平台标记
     if (Platform.isAndroid) {
       document.body.classList.add('platform-android');

@@ -280,38 +280,6 @@
   border-style: solid;
 }
 
-/* 账号区域 */
-.account-section {
-  text-align: center;
-  padding: 20px 0;
-}
-
-.account-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 12px;
-}
-
-.account-avatar svg {
-  color: var(--accent);
-}
-
-.account-mode {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.account-hint {
-  font-size: 13px;
-  color: var(--text-tertiary);
-}
-
 /* 铃声文件选择 */
 .sound-upload-btn {
   background: var(--bg-secondary);

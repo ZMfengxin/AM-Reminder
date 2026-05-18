@@ -1,4 +1,4 @@
-/* 存储抽象层 - 为未来云同步预留接口 */
+/* 存储抽象层 */
 class StorageAdapter {
   async get(key) { throw new Error('Not implemented'); }
   async set(key, value) { throw new Error('Not implemented'); }
@@ -43,8 +43,6 @@ class LocalStorageAdapter extends StorageAdapter {
   }
 }
 
-/* 云存储预留 (未来实现) */
-
 /* Capacitor Preferences 存储适配器 (Android) */
 class CapacitorStorageAdapter extends StorageAdapter {
   async get(key) {
@@ -80,49 +78,12 @@ class CapacitorStorageAdapter extends StorageAdapter {
     await Platform.storage.clear();
   }
 }
-class CloudStorageAdapter extends StorageAdapter {
-  constructor(apiBaseUrl, authToken) {
-    super();
-    this.baseUrl = apiBaseUrl;
-    this.token = authToken;
-  }
-
-  async get(key) {
-    // TODO: 实现云端 GET
-    throw new Error('Cloud sync not available yet');
-  }
-
-  async set(key, value) {
-    // TODO: 实现云端 SET
-    throw new Error('Cloud sync not available yet');
-  }
-
-  async delete(key) {
-    // TODO: 实现云端 DELETE
-    throw new Error('Cloud sync not available yet');
-  }
-
-  async getAll(prefix) {
-    // TODO: 实现云端批量获取
-    throw new Error('Cloud sync not available yet');
-  }
-
-  async clear() {
-    // TODO: 实现云端清除
-    throw new Error('Cloud sync not available yet');
-  }
-}
 
 /* 存储管理器 - 统一入口 */
 const Storage = {
   adapter: (typeof Platform !== 'undefined' && Platform.isAndroid)
     ? new CapacitorStorageAdapter()
     : new LocalStorageAdapter(),
-
-  // 未来切换到云存储
-  enableCloud(apiUrl, token) {
-    this.adapter = new CloudStorageAdapter(apiUrl, token);
-  },
 
   // 降级回本地存储
   enableLocal() {

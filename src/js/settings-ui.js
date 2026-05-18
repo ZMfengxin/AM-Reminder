@@ -31,18 +31,6 @@ const SettingsUI = {
   render() {
     const body = document.getElementById('settingsBody');
     body.innerHTML = `
-      <!-- 应用名称 -->
-      <div class="settings-group">
-        <div class="settings-group-title">应用</div>
-        <div class="settings-item">
-          <div>
-            <div class="settings-item-label">应用名称</div>
-            <div class="settings-item-desc">自定义显示名称</div>
-          </div>
-          <input type="text" class="settings-input" id="settingAppName" value="${Utils.escapeHtml(Settings.data.appName)}" style="width:120px">
-        </div>
-      </div>
-
       <!-- 计时方案 -->
       <div class="settings-group">
         <div class="settings-group-title">计时方案</div>
@@ -84,32 +72,9 @@ const SettingsUI = {
         </div>
       </div>
 
-      <!-- 账号 -->
+      <!-- 数据 -->
       <div class="settings-group">
-        <div class="settings-group-title">账号</div>
-        <div class="account-section">
-          <div class="account-avatar">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-          </div>
-          <div class="account-mode">游客模式</div>
-          <div class="account-hint">数据仅保存在本地设备</div>
-        </div>
-      </div>
-
-      <!-- 诊断 -->
-      <div class="settings-group">
-        <div class="settings-group-title">诊断</div>
-        <div class="settings-item">
-          <div class="settings-item-label">应用日志</div>
-          <button class="settings-btn" id="btnExportLog">导出日志</button>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">日志目录</div>
-          <button class="settings-btn" id="btnOpenLogDir">打开目录</button>
-        </div>
+        <div class="settings-group-title">数据</div>
         <div class="settings-item">
           <div class="settings-item-label">清除数据</div>
           <button class="settings-btn danger" id="btnClearData">重置应用</button>
@@ -235,11 +200,6 @@ const SettingsUI = {
   },
 
   bindSettingEvents() {
-    const appNameInput = document.getElementById('settingAppName');
-    appNameInput.addEventListener('change', () => {
-      Settings.update('appName', appNameInput.value.trim() || 'AM提醒器');
-    });
-
     document.getElementById('toggleNotifications').addEventListener('click', function() {
       this.classList.toggle('active');
       Settings.update('notificationsEnabled', this.classList.contains('active'));
@@ -277,29 +237,11 @@ const SettingsUI = {
 
     document.getElementById('btnAddPlanForm').addEventListener('click', () => this.showPlanEditor());
 
-    // 诊断按钮
-    document.getElementById('btnExportLog').addEventListener('click', () => this.exportLog());
-    document.getElementById('btnOpenLogDir').addEventListener('click', () => {
-      if (window.electronAPI) window.electronAPI.openLogDir();
-    });
     document.getElementById('btnClearData').addEventListener('click', () => this.clearAllData());
-  },
-
-  exportLog() {
-    const rendererLog = Logger.exportText();
-    const blob = new Blob([rendererLog], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `am-reminder-log-${new Date().toISOString().slice(0,10)}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-    Logger.info('Log exported');
   },
 
   clearAllData() {
     if (!confirm('确定要重置应用吗？所有设置和统计数据将被清除，应用将重新加载。')) return;
-    Logger.info('User reset app');
     localStorage.clear();
     location.reload();
   },

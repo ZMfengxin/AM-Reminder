@@ -107,6 +107,7 @@ const Settings = {
   },
 
   async addPlan(name, workSeconds) {
+    if (this.data.plans.length >= 6) return;
     const plan = {
       id: Utils.generateId(),
       name,

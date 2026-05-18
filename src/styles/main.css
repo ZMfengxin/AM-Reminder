@@ -14,7 +14,7 @@ html, body {
   color: var(--text-primary);
   transition: background var(--transition), color var(--transition);
   user-select: none;
-  /* -webkit-app-region: no-drag; */
+  -webkit-app-region: no-drag;
 }
 
 /* 标题栏 */
@@ -26,13 +26,13 @@ html, body {
   padding: 0 8px;
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);
-  /* -webkit-app-region: drag; */
+  -webkit-app-region: drag;
   position: relative;
   z-index: 100;
 }
 
 .titlebar-btn {
-  /* -webkit-app-region: no-drag; */
+  -webkit-app-region: no-drag;
   background: none;
   border: none;
   color: var(--text-secondary);
@@ -382,10 +382,6 @@ html, body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-.platform-android .settings-btn#btnExportLog,
-.platform-android .settings-btn#btnOpenLogDir {
-  display: none;
-}
 
 .platform-android .extension-area {
   display: none;
