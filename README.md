@@ -1,74 +1,38 @@
-# AM提醒器
+# AM提醒器 v2
 
-一款帮助久坐工作者管理时间的计时器应用，支持 Windows 桌面和 Android 移动端。
+一款帮助久坐工作者维持专注与休息节律的跨平台桌面小组件应用，支持 **Windows（Electron）** 与 **Android（Capacitor）**。
 
 ## 功能特性
 
-- 自定义工作时长方案（支持分钟/秒单位）
-- 工作倒计时 → 休息正计时（自动切换）
-- 圆形进度条动画
-- 内置提示音 + 自定义铃声上传
-- 每日中英双语格言
-- 数据统计（今日/本周/本月）
-- 深色/浅色主题切换
-- Android 后台计时 + 本地通知
+- **双端统一内核**：基于真实时间戳的状态机，支持多计时方案（分钟/秒）、休息倒计时 / 自由正计时切换与延后提醒（Snooze）
+- **macOS 小组件风格界面**：浅色 / 深色 / 跟随系统主题，桌面端支持主窗口与可拖拽置顶的迷你悬浮小组件切换
+- **桌面端守护能力**：系统托盘常驻、到点半透明温柔休息遮罩（含护眼/拉伸建议）、锁屏休眠及无操作空闲自动暂停
+- **智能勿扰时段**：支持日间及跨夜勿扰时间段自动暂停与恢复
+- **高精度统计与备份**：今日目标进度、连续打卡天数、高分屏自适应 7/30 天柱状趋势图、JSON 导出/导入备份
+- **独立音频存储**：内置柔和提示音 + 自定义音频上传（桌面独立文件 / 移动端 IndexedDB）
+- **Android 后台通知**：切后台自动计算时间并调度本地通知，点击通知直接恢复当前状态
 
 ## 技术栈
 
-- **前端**: HTML5 + CSS3 + Vanilla JavaScript
-- **桌面**: Electron
-- **移动端**: Capacitor (Android)
-- **构建**: Vite
-- **图表**: Canvas 2D
+- **前端**: React 19 + TypeScript + Vite 8
+- **桌面**: Electron 28（系统托盘、多窗口协调、`powerMonitor`）
+- **移动端**: Capacitor 8 (Android)
+- **测试**: Vitest
 
 ## 快速开始
 
-### 环境要求
-
-- Node.js >= 18
-- Android Studio（构建 Android 版需要）
-
-### 安装依赖
-
 ```bash
 npm install
+npm test
+npm run typecheck
+npm start          # 运行 Windows 桌面版
 ```
 
-### Windows 桌面版
+### Android 构建
 
 ```bash
-npm start
-```
-
-### Android 版
-
-```bash
-npm run vite:build
-npx cap sync android
+npm run cap:sync
 cd android && ./gradlew assembleDebug
-```
-
-APK 输出在 `android/app/build/outputs/apk/debug/app-debug.apk`
-
-## 项目结构
-
-```
-src/
-├── index.html          # 主页面
-├── js/
-│   ├── app.js          # 应用入口
-│   ├── timer-engine.js # 计时引擎（Web Worker）
-│   ├── platform.js     # 平台适配层
-│   ├── notifications.js
-│   ├── sound-manager.js
-│   ├── settings.js / settings-ui.js
-│   ├── statistics.js / statistics-ui.js
-│   ├── quotes.js
-│   ├── storage.js      # 存储抽象层
-│   └── utils.js
-├── styles/             # CSS 样式
-├── assets/             # 图标、字体、提示音
-└── data/quotes.json    # 格言数据
 ```
 
 ## 许可证

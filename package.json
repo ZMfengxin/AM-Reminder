@@ -1,33 +1,50 @@
 {
   "name": "am-reminder",
-  "version": "1.0.0-beta",
-  "description": "AM提醒器 - 久坐提醒计时器",
-  "main": "main.js",
+  "version": "2.0.0",
+  "description": "AM提醒器 - 跨平台久坐专注与休息提醒小组件",
+  "main": "dist-electron/electron/main.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "electron . --dev",
-    "build": "electron-builder --win",
-    "build:dir": "electron-builder --win --dir",
-    "pack": "electron-packager . AM提醒器 --platform=win32 --arch=x64 --out=dist --overwrite --asar",
     "vite:dev": "vite",
     "vite:build": "vite build",
-    "cap:sync": "npx cap sync",
+    "electron:build": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:all": "npm run vite:build && npm run electron:build",
+    "start": "npm run build:all && electron .",
+    "dev": "node scripts/dev.mjs",
+    "pack": "npm run build:all && electron-packager . AM提醒器 --platform=win32 --arch=x64 --icon=assets/icon.ico --out=dist --overwrite --asar --ignore=\"^/(src|electron|tests|android|scripts|node_modules|PRODUCT\\.md|DESIGN\\.md|README\\.md|CLAUDE\\.md|tsconfig.*|vite\\.config\\.ts|vitest\\.config\\.ts|package-lock\\.json|capacitor\\.config\\.ts|index\\.html)\"",
+    "build": "npm run build:all && electron-builder --win",
+    "build:dir": "npm run build:all && electron-builder --win --dir",
+    "cap:sync": "npm run vite:build && npx cap sync android",
     "cap:android": "npx cap open android"
   },
-  "author": "",
-  "license": "MIT",
-  "devDependencies": {
+  "author": "ZMfengxin",
+  "license": "GPL-3.0",
+  "dependencies": {
+    "@capacitor/android": "^8.3.1",
     "@capacitor/app": "^8.1.0",
-    "@capacitor/cli": "^8.3.1",
     "@capacitor/core": "^8.3.1",
     "@capacitor/local-notifications": "^8.0.2",
     "@capacitor/preferences": "^8.0.1",
-    "electron": "^28.0.0",
+    "lucide-react": "^1.85.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^28.3.3",
     "electron-builder": "^24.13.3",
     "electron-packager": "^17.1.2",
     "rcedit": "^5.0.2",
     "sharp": "^0.34.5",
-    "vite": "^8.0.10"
+    "typescript": "^5.8.3",
+    "vite": "^8.0.10",
+    "vitest": "^5.1.2"
   },
   "build": {
     "appId": "com.amreminder.app",
@@ -36,11 +53,13 @@
       "output": "dist"
     },
     "files": [
-      "main.js",
-      "preload.js",
-      "src/**/*"
+      "dist-electron/**/*",
+      "www/**/*",
+      "assets/**/*",
+      "package.json"
     ],
     "win": {
+      "icon": "assets/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -70,8 +89,5 @@
     "portable": {
       "artifactName": "AM提醒器-便携版.exe"
     }
-  },
-  "dependencies": {
-    "@capacitor/android": "^8.3.1"
   }
 }
