@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+
+  --bg: oklch(0.972 0.002 232);
+  --surface: oklch(1.000 0.000 0);
+  --surface-2: oklch(0.946 0.004 232);
+  --surface-hover: oklch(0.924 0.005 232);
+  --border: oklch(0.896 0.005 232);
+
+  --ink: oklch(0.185 0.010 232);
+  --muted: oklch(0.470 0.012 232);
+  --subtle: oklch(0.560 0.010 232);
+
+  --primary-fill: oklch(0.560 0.150 232);
+  --primary-fill-hover: oklch(0.505 0.155 232);
+  --primary-text: oklch(0.500 0.150 232);
+  --primary-tint: oklch(0.945 0.030 232);
+
+  --rest-fill: oklch(0.555 0.135 158);
+  --rest-fill-hover: oklch(0.500 0.140 158);
+  --rest-text: oklch(0.470 0.130 158);
+  --rest-tint: oklch(0.945 0.030 158);
+
+  --warning-fill: oklch(0.620 0.140 70);
+  --warning-text: oklch(0.490 0.135 68);
+  --warning-tint: oklch(0.955 0.032 72);
+
+  --danger-fill: oklch(0.565 0.185 25);
+  --danger-fill-hover: oklch(0.515 0.190 25);
+  --danger-text: oklch(0.510 0.175 25);
+  --danger-tint: oklch(0.955 0.028 25);
+
+  --on-fill: oklch(0.990 0.000 0);
+  --ring-track: oklch(0.918 0.005 232);
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: oklch(0.130 0.003 232);
+  --surface: oklch(0.185 0.004 232);
+  --surface-2: oklch(0.235 0.005 232);
+  --surface-hover: oklch(0.270 0.006 232);
+  --border: oklch(0.285 0.006 232);
+
+  --ink: oklch(0.958 0.003 232);
+  --muted: oklch(0.715 0.008 232);
+  --subtle: oklch(0.605 0.008 232);
+
+  --primary-fill: oklch(0.585 0.150 232);
+  --primary-fill-hover: oklch(0.630 0.145 232);
+  --primary-text: oklch(0.735 0.135 232);
+  --primary-tint: oklch(0.245 0.042 232);
+
+  --rest-fill: oklch(0.565 0.135 158);
+  --rest-fill-hover: oklch(0.615 0.130 158);
+  --rest-text: oklch(0.735 0.125 158);
+  --rest-tint: oklch(0.240 0.040 158);
+
+  --warning-fill: oklch(0.660 0.135 70);
+  --warning-text: oklch(0.770 0.125 72);
+  --warning-tint: oklch(0.255 0.040 72);
+
+  --danger-fill: oklch(0.580 0.180 25);
+  --danger-fill-hover: oklch(0.630 0.175 25);
+  --danger-text: oklch(0.730 0.155 25);
+  --danger-tint: oklch(0.250 0.045 25);
+
+  --on-fill: oklch(0.990 0.000 0);
+  --ring-track: oklch(0.275 0.006 232);
+}

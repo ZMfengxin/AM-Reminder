@@ -4,6 +4,7 @@ node_modules/
 # Build outputs
 www/
 dist/
+dist-electron/
 
 # Android build outputs
 android/.gradle/
@@ -24,10 +25,6 @@ desktop.ini
 
 # Logs
 *.log
-
-# Scripts temp
-scripts/*.js
-!scripts/generate-icon.js
 
 # Portable app (desktop build output)
 AM提醒器/
